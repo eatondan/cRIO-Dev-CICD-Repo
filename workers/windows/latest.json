@@ -1,7 +1,7 @@
 {
-  "version": "win-982773c5fc86",
+  "version": "win-5cd734041d4b",
   "platform": "windows",
-  "manifest_url": "https://eatondan.github.io/cRIO-Dev-CICD-Repo/workers/windows/win-982773c5fc86/manifest.html",
-  "build_date": "2026-12-08T22:06:48Z",
+  "manifest_url": "https://eatondan.github.io/cRIO-Dev-CICD-Repo/workers/windows/win-5cd734041d4b/manifest.html",
+  "build_date": "2026-12-08T23:32:03Z",
   "git_sha": "f58c7001263cddba859de3b82ef2cf4fc4007d4e"
 }

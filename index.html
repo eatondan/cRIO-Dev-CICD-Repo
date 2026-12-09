@@ -241,7 +241,7 @@
     // the install/Configure iframe and its in-flight work. When a refresh comes due
     // with a dialog open, keep re-checking and reload only once it is closed.
     (function () {
-      var REFRESH_MS = 900 * 1000;
+      var REFRESH_MS = 60 * 1000;
       if (!(REFRESH_MS > 0)) return;
       function tick() {
         if (lvciModalOpen()) { setTimeout(tick, 5000); return; }
@@ -281,7 +281,7 @@
   <script>
   (function(){
     var RT = {"masscompile": {"label": "Mass Compile", "platforms": {"windows": {"wf": "masscompile-windows-container.yml", "inputs": {"commit_sha": "{sha}"}}}}, "vi-analyzer": {"label": "VI Analyzer", "platforms": {"windows": {"wf": "run-vi-analyzer-windows-container.yml", "inputs": {"commit_sha": "{sha}"}}}}, "vidiff": {"label": "VIDiff", "platforms": {"windows": {"wf": "vidiff-windows-container.yml", "inputs": {"head_sha": "{sha}", "base_sha": "{parent}"}}}}, "snapshots": {"label": "VI Snapshots", "platforms": {"all": {"wf": "vi-snapshots.yml", "inputs": {"mode": "backfill"}}}}, "unit-tests": {"label": "Unit Tests", "platforms": {"windows": {"wf": "unit-tests-windows-container.yml", "inputs": {"commit_sha": "{sha}"}}}}, "builds": {"label": "Builds", "platforms": {"windows": {"wf": "build-binaries-windows-container.yml", "inputs": {"commit_sha": "{sha}"}}}}};
-    var RT_TIMING = {"masscompile": {"windows": {"total": null, "work": null}}, "vi-analyzer": {"windows": {"total": null, "work": null}}, "vidiff": {"windows": {"total": null, "work": null}}, "unit-tests": {"windows": {"total": null, "work": null}}, "builds": {"windows": {"total": null, "work": null}}};
+    var RT_TIMING = {"masscompile": {"windows": {"total": null, "work": null}}, "vi-analyzer": {"windows": {"total": 840.0, "work": null}}, "vidiff": {"windows": {"total": null, "work": null}}, "unit-tests": {"windows": {"total": null, "work": null}}, "builds": {"windows": {"total": 792.0, "work": null}}};
     var REPO = "eatondan/cRIO-Dev-CICD-Repo";
     var BRANCH = "main";
     var TOK_KEY = "lvci_dispatch_token";
@@ -1227,8 +1227,8 @@
     // activities to queue. Reuses dispatchCells (oldest-first, snapshots as one
     // backfill) + the same token and optimistic-queued bridge as every other
     // dispatch on the dashboard.
-    var HIST = [{"sha": "29d5a322249d0532a923db7504cd873da2b71075", "short": "29d5a32", "msg": "Initial Commit", "dep_only": false, "snapshots2": {"windows": {"have": 0, "total": 2}, "linux": {"have": 0, "total": 2}}}];                        // [{sha, short, msg}] newest-first (project revisions)
-    var RAN = {};                     // {cap:1} caps with a result/active run somewhere in history
+    var HIST = [{"sha": "dade0f35f2bb3dd8d22d2e6272fea37995735862", "short": "dade0f3", "msg": "Recompiled the FPGA.", "dep_only": false, "snapshots2": {"windows": {"have": 0, "total": 2}, "linux": {"have": 0, "total": 2}}}, {"sha": "29d5a322249d0532a923db7504cd873da2b71075", "short": "29d5a32", "msg": "Initial Commit", "dep_only": false, "snapshots2": {"windows": {"have": 0, "total": 2}, "linux": {"have": 0, "total": 2}}}];                        // [{sha, short, msg}] newest-first (project revisions)
+    var RAN = {"builds": 1, "masscompile": 1, "snapshots": 1, "unit-tests": 1, "vi-analyzer": 1, "vidiff": 1};                     // {cap:1} caps with a result/active run somewhere in history
     var CAP_META = {                            // label + sub for each known capability
       'snapshots':   ['VI Snapshots', 'Renders every changed VI (classic HTML snapshots)'],
       'snapshots2':  ['VI Browser 2.0 Snapshots', 'Renders position-aware snapshots for the VI Browser 2.0 view'],
@@ -1834,7 +1834,7 @@
   <script>
   (function(){
     var RT = {"masscompile": {"label": "Mass Compile", "platforms": {"windows": {"wf": "masscompile-windows-container.yml", "inputs": {"commit_sha": "{sha}"}}}}, "vi-analyzer": {"label": "VI Analyzer", "platforms": {"windows": {"wf": "run-vi-analyzer-windows-container.yml", "inputs": {"commit_sha": "{sha}"}}}}, "vidiff": {"label": "VIDiff", "platforms": {"windows": {"wf": "vidiff-windows-container.yml", "inputs": {"head_sha": "{sha}", "base_sha": "{parent}"}}}}, "snapshots": {"label": "VI Snapshots", "platforms": {"all": {"wf": "vi-snapshots.yml", "inputs": {"mode": "backfill"}}}}, "unit-tests": {"label": "Unit Tests", "platforms": {"windows": {"wf": "unit-tests-windows-container.yml", "inputs": {"commit_sha": "{sha}"}}}}, "builds": {"label": "Builds", "platforms": {"windows": {"wf": "build-binaries-windows-container.yml", "inputs": {"commit_sha": "{sha}"}}}}};
-    var HIST = [{"sha": "29d5a322249d0532a923db7504cd873da2b71075", "short": "29d5a32", "msg": "Initial Commit", "dep_only": false, "snapshots2": {"windows": {"have": 0, "total": 2}, "linux": {"have": 0, "total": 2}}}];
+    var HIST = [{"sha": "dade0f35f2bb3dd8d22d2e6272fea37995735862", "short": "dade0f3", "msg": "Recompiled the FPGA.", "dep_only": false, "snapshots2": {"windows": {"have": 0, "total": 2}, "linux": {"have": 0, "total": 2}}}, {"sha": "29d5a322249d0532a923db7504cd873da2b71075", "short": "29d5a32", "msg": "Initial Commit", "dep_only": false, "snapshots2": {"windows": {"have": 0, "total": 2}, "linux": {"have": 0, "total": 2}}}];
     var REPO = "eatondan/cRIO-Dev-CICD-Repo";
     var BRANCH = "main";
     var TOK_KEY = "lvci_dispatch_token";
@@ -2014,12 +2014,12 @@
   </script>
   <main class="lvci-main">
   <h1>CI Dashboard — cRIO-Dev-CICD-Repo</h1>
-  <div class="sub">Last updated: 2026-12-09 01:43 UTC &nbsp;|&nbsp; Auto-refreshes every 15 min</div>
+  <div class="sub">Last updated: 2026-12-09 02:00 UTC &nbsp;|&nbsp; Live — refreshing every 60 s while CI runs</div>
   <div class="nav">
     <a href="https://github.com/eatondan/cRIO-Dev-CICD-Repo">GitHub</a>
     <a href="https://github.com/eatondan/cRIO-Dev-CICD-Repo/actions">Actions</a>
   </div>
-  <div id="lvci-backfill" class="lvci-backfill" role="region" aria-label="Run CI for existing history" style="display:none"><div class="lvci-bf-main"><div class="lvci-bf-icon" aria-hidden="true">&#9889;</div><div class="lvci-bf-text"><strong>Populate the dashboard with your history</strong><span>This dashboard has no results yet. Populate it with CI for all <b id="lvci-bf-count"></b> revisions &mdash; processed <b>oldest&nbsp;&rarr;&nbsp;newest</b> so snapshots and diffs build on one another with no duplicated work. The button opens a <a href="#" id="lvci-bf-custom" style="color:var(--link)">chooser</a> where you pick what to run &mdash; nothing starts until you confirm.</span><span class="lvci-bf-note">This repository is currently set to run up to <b>5</b> CI jobs at a time. Anything past that &mdash; or past your GitHub account&rsquo;s own concurrency limit &mdash; just waits its turn and runs in order, so it&rsquo;s safe to queue the whole history at once.</span><details class="lvci-bf-info"><summary>&#9432; How concurrency works</summary><div class="lvci-bf-infobody">GitHub caps how many CI jobs run at the same time <b>per account</b> &mdash; shared across every repository you own (for example 20 jobs on Free, 40 on Pro), not per repo. This repository adds its own limit, <b>Max concurrent runners = 5</b>, so a large history backfill paces itself instead of monopolising your account&rsquo;s runners; routine pushes and tooling updates draw from the same pool. Runs beyond the limit are queued and start automatically as earlier ones finish &mdash; nothing is lost.<a href="#" class="lvci-bf-cfg" onclick="lvciOpen(&#39;configure.html?repo=eatondan/cRIO-Dev-CICD-Repo&#39;,&#39;Configure Pipeline&#39;);return false;">Change this for cRIO-Dev-CICD-Repo &rarr;</a></div></details></div><div class="lvci-bf-actions"><button type="button" id="lvci-bf-run" class="cidash-btn cidash-go">&#9654; Populate history&hellip;</button><button type="button" id="lvci-bf-dismiss" class="cidash-btn cidash-ghost">Dismiss</button></div></div><div id="lvci-bf-tok" class="lvci-bf-tok" style="display:none">Paste a token with <strong>Actions: Read and write</strong> on this repository &mdash; the same token you set the dashboard up with works here too, or <a id="lvci-bf-tok-link" target="_blank" rel="noopener" style="color:var(--link)">create one &#8599;</a>.<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:7px"><input id="lvci-bf-tok-input" type="password" autocomplete="off" placeholder="github_pat_&hellip; or ghp_&hellip;" style="flex:1 1 240px;min-width:180px;padding:7px 10px;background:var(--bg);color:var(--fg);border:1px solid var(--border);border-radius:6px;font-family:ui-monospace,Menlo,monospace;font-size:.8em"><button type="button" id="lvci-bf-tok-save" class="cidash-btn cidash-go">Save &amp; run</button></div></div><div id="lvci-bf-status" class="lvci-bf-status" role="status" aria-live="polite"></div></div>
+
   <div class="controls">
     <div class="cidash-search">
       <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M10.68 11.74a6 6 0 1 1 1.06-1.06l3.04 3.04a.75.75 0 1 1-1.06 1.06ZM12 7a5 5 0 1 0-10 0 5 5 0 0 0 10 0Z"/></svg>
@@ -2059,6 +2059,25 @@
       </tr>
     </thead>
     <tbody>
+    <tr data-project="true" data-deponly="false">
+      <td class="cidash-rev">
+        <div class="cidash-rev-wrap">
+          <span class="cidash-avatar" style="background:hsl(44,42%,45%)" title="Daniel Eaton" aria-hidden="true">D</span>
+          <div class="cidash-rev-body">
+            <div class="cidash-rev-line1"><a href="https://eatondan.github.io/cRIO-Dev-CICD-Repo/vi-snapshots/index.html?sha=dade0f35f2bb3dd8d22d2e6272fea37995735862" class="cidash-rev-msg" title="Recompiled the FPGA.">Recompiled the FPGA.</a></div>
+            <div class="cidash-rev-meta"><a href="https://eatondan.github.io/cRIO-Dev-CICD-Repo/vi-snapshots/index.html?sha=dade0f35f2bb3dd8d22d2e6272fea37995735862" class="cidash-rev-sha" title="Browse this revision's VIs in the VI Browser">dade0f3</a><span class="cidash-rev-dot">&middot;</span>Daniel Eaton<span class="cidash-rev-dot">&middot;</span>2026-12-09</div>
+          </div>
+        </div>
+      </td>
+      <td style="text-align:center" class="cidash-active-cell" data-cap="masscompile" data-sha="dade0f35f2bb3dd8d22d2e6272fea37995735862" data-parent="aa511854e76722067c20d3b9cc4bba50b063a293" data-short="dade0f3" data-active="true"><span class="run-badge" title="Running — click to view progress"><a href="https://github.com/eatondan/cRIO-Dev-CICD-Repo/actions/runs/48207542110" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:5px"><span class="run-spin"></span>compile</a></span></td>
+      <td style="text-align:center" class="cidash-cap-cell" data-cap="vi-analyzer" data-sha="dade0f35f2bb3dd8d22d2e6272fea37995735862" data-parent="aa511854e76722067c20d3b9cc4bba50b063a293" data-short="dade0f3" data-ts="2026-12-09T01:59:37Z"><span class="cidash-chip cc-fail cc-solid" title="Windows: 23 findings across 2 VI(s), 11 analyzed"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"/></svg><a href="https://eatondan.github.io/cRIO-Dev-CICD-Repo/report/index.html?type=vi-analyzer-report&sha=dade0f35f2bb3dd8d22d2e6272fea37995735862&short=dade0f3&platform=windows&src=..%2Fvi-analyzer%2Fdade0f35f2bb3dd8d22d2e6272fea37995735862%2Findex.html&title=VI%20Analyzer%20%C2%B7%20dade0f3" style="color:inherit">23</a></span></td>
+      <td style="text-align:center" class="cidash-active-cell" data-cap="vidiff" data-sha="dade0f35f2bb3dd8d22d2e6272fea37995735862" data-parent="aa511854e76722067c20d3b9cc4bba50b063a293" data-short="dade0f3" data-active="true"><span class="run-badge" title="Running — click to view progress"><a href="https://github.com/eatondan/cRIO-Dev-CICD-Repo/actions/runs/48207542092" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:5px"><span class="run-spin"></span>diff</a></span></td>
+      <td style="text-align:center" class="cidash-active-cell" data-cap="snapshots" data-sha="dade0f35f2bb3dd8d22d2e6272fea37995735862" data-parent="aa511854e76722067c20d3b9cc4bba50b063a293" data-short="dade0f3" data-active="true"><span class="run-badge" title="Running — click to view progress"><a href="https://github.com/eatondan/cRIO-Dev-CICD-Repo/actions/runs/48207542176" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:5px"><span class="run-spin"></span>snapshots</a></span></td>
+      <td style="text-align:center" class="cidash-active-cell" data-cap="unit-tests" data-sha="dade0f35f2bb3dd8d22d2e6272fea37995735862" data-parent="aa511854e76722067c20d3b9cc4bba50b063a293" data-short="dade0f3" data-active="true"><span class="run-badge" title="Running — click to view progress"><a href="https://github.com/eatondan/cRIO-Dev-CICD-Repo/actions/runs/48207542371" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:5px"><span class="run-spin"></span>tests</a></span></td>
+      <td style="text-align:center;color:var(--fg-muted);font-size:.75em">—</td>
+      <td style="text-align:center" class="cidash-cap-cell" data-cap="builds" data-sha="dade0f35f2bb3dd8d22d2e6272fea37995735862" data-parent="aa511854e76722067c20d3b9cc4bba50b063a293" data-short="dade0f3" data-ts="2026-12-09T01:58:47Z"><span class="cidash-chip cc-split" title="0 built, 1 failed of 1 build specification(s)"><a href="https://eatondan.github.io/cRIO-Dev-CICD-Repo/report/index.html?type=builds-report&sha=dade0f35f2bb3dd8d22d2e6272fea37995735862&short=dade0f3&src=..%2Fbuilds%2Fdade0f35f2bb3dd8d22d2e6272fea37995735862%2Findex.html&title=Builds%20%C2%B7%20dade0f3" style="color:inherit"><span class="cidash-vseg cc-pass" data-tip="Succeeded">0</span><span class="cidash-vseg-sep">/</span><span class="cidash-vseg cc-fail" data-tip="Failed">1</span></a></span></td>
+    </tr>
+
     <tr data-project="false" data-deponly="false">
       <td class="cidash-rev">
         <div class="cidash-rev-wrap">

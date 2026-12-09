@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "sha": "dade0f35f2bb3dd8d22d2e6272fea37995735862",
+    "short": "dade0f3",
+    "platform": "windows",
+    "repo": "eatondan/cRIO-Dev-CICD-Repo",
+    "pages_url": "https://eatondan.github.io/cRIO-Dev-CICD-Repo",
+    "pages_base": "../..",
+    "commit": {
+      "message": "Recompiled the FPGA.",
+      "author": "Daniel Eaton",
+      "date": "2026-12-08T20:45:37-05:00"
+    },
+    "generated_utc": "2026-12-09 01:59 UTC",
+    "analysis_date": "Wednesday, December 9, 2026 1:59:20 AM",
+    "duration": "00:00:44.82"
+  },
+  "summary": {
+    "vis_analyzed": 11,
+    "tests_run": 1142,
+    "passed": 1069,
+    "failed": 73,
+    "skipped": 0,
+    "findings": 23,
+    "vis_with_findings": 2
+  },
+  "errors": {
+    "vi_not_loadable": 0,
+    "test_not_loadable": 0,
+    "test_not_runnable": 0,
+    "test_error_out": 2
+  },
+  "rule_counts": [
+    {
+      "test": "Wire Bends",
+      "severity": "style",
+      "count": 3,
+      "vi_count": 1
+    },
+    {
+      "test": "Auto Error Handling Enabled",
+      "severity": "correctness",
+      "count": 2,
+      "vi_count": 2
+    },
+    {
+      "test": "Broken VI",
+      "severity": "correctness",
+      "count": 2,
+      "vi_count": 2
+    },
+    {
+      "test": "Default Icon",
+      "severity": "style",
+      "count": 2,
+      "vi_count": 2
+    },
+    {
+      "test": "Enabled Debugging",
+      "severity": "performance",
+      "count": 2,
+      "vi_count": 2
+    },
+    {
+      "test": "Panel Size and Position",
+      "severity": "style",
+      "count": 2,
+      "vi_count": 2
+    },
+    {
+      "test": "VI Documentation",
+      "severity": "documentation",
+      "count": 2,
+      "vi_count": 2
+    },
+    {
+      "test": "Wires Under Objects",
+      "severity": "style",
+      "count": 2,
+      "vi_count": 1
+    },
+    {
+      "test": "Array Constant Style",
+      "severity": "style",
+      "count": 1,
+      "vi_count": 1
+    },
+    {
+      "test": "Arrays and Strings in Loops",
+      "severity": "performance",
+      "count": 1,
+      "vi_count": 1
+    },
+    {
+      "test": "Backwards Wires",
+      "severity": "style",
+      "count": 1,
+      "vi_count": 1
+    },
+    {
+      "test": "Diagram Size",
+      "severity": "style",
+      "count": 1,
+      "vi_count": 1
+    },
+    {
+      "test": "Error Cluster Wired",
+      "severity": "correctness",
+      "count": 1,
+      "vi_count": 1
+    },
+    {
+      "test": "Wait in While Loop",
+      "severity": "correctness",
+      "count": 1,
+      "vi_count": 1
+    }
+  ]
+}

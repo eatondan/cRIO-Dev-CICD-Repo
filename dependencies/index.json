@@ -1,8 +1,26 @@
 {
   "schema": 1,
   "repo": "eatondan/cRIO-Dev-CICD-Repo",
-  "sha": "f58c7001263cddba859de3b82ef2cf4fc4007d4e",
+  "sha": "aa511854e76722067c20d3b9cc4bba50b063a293",
   "revisions": [
+    {
+      "sha": "aa511854e76722067c20d3b9cc4bba50b063a293",
+      "short": "aa51185",
+      "message": "Merge pull request #2 from eatondan/labview-ci/reconfigure-48207164744",
+      "author": "Daniel Eaton",
+      "date": "2026-12-09T01:43:37Z",
+      "project": false,
+      "dep_only": false
+    },
+    {
+      "sha": "f9de3762431040f9572deeed26884d6c27b7f414",
+      "short": "f9de376",
+      "message": "ci: reconfigure LabVIEW CI settings",
+      "author": "github-actions[bot]",
+      "date": "2026-12-09T01:43:03Z",
+      "project": false,
+      "dep_only": false
+    },
     {
       "sha": "f58c7001263cddba859de3b82ef2cf4fc4007d4e",
       "short": "f58c700",
@@ -23,11 +41,22 @@
     }
   ],
   "config": {
-    "use": "",
+    "use": "latest",
     "actions": {},
-    "vipc": [],
+    "vipc": [
+      {
+        "path": ".github/labview/vipm/ci-tooling.vipc",
+        "monitor": true,
+        "monitorOn": null
+      },
+      {
+        "path": "Source/my-app.vipc",
+        "monitor": true,
+        "monitorOn": null
+      }
+    ],
     "dragon": [],
-    "hasVipcList": false,
+    "hasVipcList": true,
     "hasDragonList": false
   },
   "vipc": [
